@@ -288,6 +288,18 @@ def openligadb(league, season, gender, fallback_competition=None, roster=None):
 
         heim = end.get("pointsTeam1") if end else None
         gast = end.get("pointsTeam2") if end else None
+        # Laufendes Spiel: Die Torliste ist oft schneller als der
+        # Ergebnisblock (Pokal gegen Dortmund, 02.12.2026: 1:0 in goals,
+        # "Endergebnis" noch 0:0). Waehrend des Spiels gilt der hoehere
+        # Stand, nach Abpfiff der Ergebnisblock. Gegenstueck zu
+        # OpenLigaDBProvider.swift.
+        if not m.get("matchIsFinished"):
+            stände = [g for g in (m.get("goals") or [])
+                      if g.get("scoreTeam1") is not None and g.get("scoreTeam2") is not None]
+            if stände:
+                letzt = max(stände, key=_torsumme)
+                if _torsumme(letzt) > (heim or 0) + (gast or 0):
+                    heim, gast = letzt["scoreTeam1"], letzt["scoreTeam2"]
         notiz, tore = None, m.get("goals")
         k = _verlaengerung_und_elfmeter(res, tore)
         if k:

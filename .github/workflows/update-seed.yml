@@ -19,10 +19,17 @@ on:
     #
     # Die Fenster sind eine Stunde breiter als noetig, weil Cron in UTC
     # laeuft und Berlin zwischen UTC+1 und UTC+2 wechselt. Sie decken damit
-    # sommers wie winters Freitagabend, Samstag ab Mittag und Sonntag ab.
+    # sommers wie winters Freitagabend, Samstag ab Mittag und Sonntag ab,
+    # dazu Dienstag bis Donnerstag abends (Eintrag darunter).
     - cron: '0,30 16-23 * * 5'
     - cron: '0,30 9-23 * * 6'
     - cron: '0,30 9-22 * * 0'
+    # Unter der Woche: Pokal (Di/Mi) und Europapokal (Do) am Abend.
+    # 16-22 Uhr UTC deckt Anstoesse ab 17 Uhr bis zu Verlaengerung und
+    # Elfmeterschiessen ab, sommers wie winters. Ohne dieses Fenster kam
+    # das Pokalspiel gegen Dortmund (Mi, 02.12.2026) erst am naechsten
+    # Morgen ins Release.
+    - cron: '0,30 16-22 * * 2-4'
 
     # --- Quellenlinks: am 1. und 15. jeden Monats ---
     # Sucht fuer gespielte Partien der laufenden Saison die Seite auf
