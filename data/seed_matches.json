@@ -171512,15 +171512,72 @@
       "matchday": 3,
       "homeTeam": "Eintracht Frankfurt",
       "awayTeam": "Borussia Dortmund",
-      "homeScore": null,
-      "awayScore": null,
-      "halftimeHome": null,
-      "halftimeAway": null,
-      "isFinished": false,
-      "goalsLoaded": false,
+      "homeScore": 5,
+      "awayScore": 2,
+      "halftimeHome": 1,
+      "halftimeAway": 0,
+      "isFinished": true,
+      "goalsLoaded": true,
       "note": null,
       "sourceUrl": null,
-      "goals": [],
+      "goals": [
+        {
+          "minute": 15,
+          "scorer": "Jonathan Burkardt",
+          "forHome": true,
+          "isPenalty": true,
+          "isOwnGoal": false,
+          "order": 0
+        },
+        {
+          "minute": 52,
+          "scorer": "Fabio Silva",
+          "forHome": false,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 1
+        },
+        {
+          "minute": 67,
+          "scorer": "Younes Ebnoutalib",
+          "forHome": true,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 2
+        },
+        {
+          "minute": 81,
+          "scorer": "Younes Ebnoutalib",
+          "forHome": true,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 3
+        },
+        {
+          "minute": 86,
+          "scorer": "Felix Nmecha",
+          "forHome": false,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 4
+        },
+        {
+          "minute": 92,
+          "scorer": "Farès Chaïbi",
+          "forHome": true,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 5
+        },
+        {
+          "minute": 94,
+          "scorer": "Younes Ebnoutalib",
+          "forHome": true,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 6
+        }
+      ],
       "gender": "men"
     },
     {
