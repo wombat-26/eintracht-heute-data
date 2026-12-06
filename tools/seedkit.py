@@ -195,7 +195,86 @@ def upsert(existing, incoming):
         if replace:
             m["goals"] = ing
             m["goalsLoaded"] = True
+        elif new_named and nachkorrektur_moeglich(m, ing):
+            #  - Nachkorrektur: OpenLigaDB wird nach Abpfiff von Hand
+            #    berichtigt. Beim Spiel gegen Bremen am 05.12.2026 stand dort
+            #    zuerst "Friend" statt "Marco Friedl" (Eigentor). Der letzte
+            #    Lauf nach Abpfiff hatte "Friend" schon als beendet
+            #    gespeichert, keine der Ausnahmen oben griff mehr, und die
+            #    Korrektur in OpenLigaDB kam nie im Seed an.
+            #    Deshalb wird eine frische Torliste innerhalb von
+            #    NACHKORREKTUR_TAGE nach dem Spiel uebernommen. Schwaechere
+            #    Schreibweisen ("M.Schmetgens", "Uth", "–") verdraengen dabei
+            #    keinen ausgeschriebenen Namen, siehe uebernimm_namen().
+            korrigiert = uebernimm_namen(old, ing)
+            if korrigiert != old:
+                m["goals"] = korrigiert
+                m["goalsLoaded"] = True
     return m, json.dumps(m, sort_keys=True, ensure_ascii=False) != before
+
+
+# ---------- Nachkorrektur beendeter Spiele ----------
+# Wie lange nach dem Spiel Korrekturen aus OpenLigaDB noch uebernommen
+# werden. Danach gilt die Torliste als fest; aeltere Spiele pflegt der
+# kuratierte Bestand.
+NACHKORREKTUR_TAGE = 14
+
+
+def nachkorrektur_moeglich(m, ing, heute=None):
+    """Darf eine frische Torliste die eines beendeten Spiels berichtigen?
+
+    Nur Maennerspiele: Bei den Frauen kommen Torschuetzinnen auch von der
+    Sportschau, dem DFB-Datencenter und ESPN - dort soll OpenLigaDB keine
+    Namen einer anderen Quelle ueberschreiben. Die Torliste muss zum
+    Endstand passen, damit eine halbe Liste keine vollstaendige ersetzt.
+    """
+    if m.get("gender") != "men" or not m.get("isFinished"):
+        return False
+    hs, as_ = m.get("homeScore"), m.get("awayScore")
+    if hs is None or as_ is None or len(ing) != hs + as_:
+        return False
+    heute = heute or datetime.now(timezone.utc).date()
+    try:
+        spieltag = datetime.strptime(m["date"][:10], "%Y-%m-%d").date()
+    except (KeyError, ValueError):
+        return False
+    return timedelta(0) <= heute - spieltag <= timedelta(days=NACHKORREKTUR_TAGE)
+
+
+def _schwaecher(neu, alt):
+    """Ist `neu` nur eine kuerzere Schreibweise von `alt`?
+
+    "M.Schmetgens" zu "Mick Schmetgens", "Uth" zu "Mark Uth", "–" zu
+    allem. Dann bleibt der ausgeschriebene Name stehen - etwa einer, den
+    der Lauf zuvor ueber Wikidata aufgeloest hat.
+    """
+    n, a = (neu or "").strip(), (alt or "").strip()
+    if not n or n in ("–", "unbekannt"):
+        return True
+    if not a or a in ("–", "unbekannt") or n == a:
+        return False
+    z = zerlege_abkuerzung(n)
+    if z:
+        initial, nachname = z
+        return a.startswith(initial) and a.endswith(" " + nachname)
+    return " " not in n and a.endswith(" " + n)
+
+
+def uebernimm_namen(alt, neu):
+    """Neue Torliste, aber mit den besseren Namen der alten, wo dasselbe Tor
+    (gleiche Seite, gleiche Minute) nur schwaecher geschrieben ist."""
+    frei = list(alt)
+    aus = []
+    for g in neu:
+        name = g["scorer"]
+        for i, o in enumerate(frei):
+            if o.get("forHome") == g["forHome"] and o.get("minute") == g["minute"]:
+                if _schwaecher(name, o.get("scorer")):
+                    name = o["scorer"]
+                del frei[i]
+                break
+        aus.append({**g, "scorer": name})
+    return normalize_goals(aus)
 
 def normalize_goals(goals):
     out = []
