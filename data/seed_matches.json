@@ -171589,15 +171589,40 @@
       "matchday": 12,
       "homeTeam": "Eintracht Frankfurt",
       "awayTeam": "Werder Bremen",
-      "homeScore": null,
-      "awayScore": null,
-      "halftimeHome": null,
-      "halftimeAway": null,
-      "isFinished": false,
-      "goalsLoaded": false,
+      "homeScore": 2,
+      "awayScore": 1,
+      "halftimeHome": 1,
+      "halftimeAway": 1,
+      "isFinished": true,
+      "goalsLoaded": true,
       "note": null,
       "sourceUrl": null,
-      "goals": [],
+      "goals": [
+        {
+          "minute": 20,
+          "scorer": "Mick Schmetgens",
+          "forHome": false,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 0
+        },
+        {
+          "minute": 29,
+          "scorer": "Friend",
+          "forHome": true,
+          "isPenalty": false,
+          "isOwnGoal": true,
+          "order": 1
+        },
+        {
+          "minute": 64,
+          "scorer": "Farès Chaïbi",
+          "forHome": true,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 2
+        }
+      ],
       "gender": "men"
     },
     {
