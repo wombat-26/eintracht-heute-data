@@ -171634,15 +171634,40 @@
       "matchday": 12,
       "homeTeam": "Werder Bremen",
       "awayTeam": "Eintracht Frankfurt",
-      "homeScore": null,
-      "awayScore": null,
-      "halftimeHome": null,
-      "halftimeAway": null,
-      "isFinished": false,
-      "goalsLoaded": false,
+      "homeScore": 1,
+      "awayScore": 2,
+      "halftimeHome": 0,
+      "halftimeAway": 2,
+      "isFinished": true,
+      "goalsLoaded": true,
       "note": null,
       "sourceUrl": null,
-      "goals": [],
+      "goals": [
+        {
+          "minute": 8,
+          "scorer": "Larissa Mühlhaus",
+          "forHome": false,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 0
+        },
+        {
+          "minute": 45,
+          "scorer": "M. Ullbrich",
+          "forHome": false,
+          "isPenalty": false,
+          "isOwnGoal": true,
+          "order": 1
+        },
+        {
+          "minute": 57,
+          "scorer": "Jenny Hipp",
+          "forHome": true,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 2
+        }
+      ],
       "gender": "women"
     },
     {
@@ -171654,15 +171679,48 @@
       "matchday": 13,
       "homeTeam": "Borussia Mönchengladbach",
       "awayTeam": "Eintracht Frankfurt",
-      "homeScore": null,
-      "awayScore": null,
-      "halftimeHome": null,
-      "halftimeAway": null,
-      "isFinished": false,
-      "goalsLoaded": false,
+      "homeScore": 2,
+      "awayScore": 2,
+      "halftimeHome": 1,
+      "halftimeAway": 1,
+      "isFinished": true,
+      "goalsLoaded": true,
       "note": null,
       "sourceUrl": null,
-      "goals": [],
+      "goals": [
+        {
+          "minute": 6,
+          "scorer": "Neuhaus",
+          "forHome": true,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 0
+        },
+        {
+          "minute": 36,
+          "scorer": "Younes Ebnoutalib",
+          "forHome": false,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 1
+        },
+        {
+          "minute": 67,
+          "scorer": "Wael Mohya",
+          "forHome": true,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 2
+        },
+        {
+          "minute": 79,
+          "scorer": "Jeremiaha Maluze",
+          "forHome": false,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 3
+        }
+      ],
       "gender": "men"
     },
     {
