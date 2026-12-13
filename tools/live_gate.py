@@ -67,6 +67,53 @@ def laufende_spiele(matches, jetzt):
     return treffer
 
 
+# Wie lange ein angepfiffenes, im Seed aber noch nicht beendetes Spiel
+# einen Lauf erzwingt. Danach gilt es als abgesagt oder verlegt und haelt
+# die Livefenster nicht mehr offen.
+UEBERFAELLIG_TAGE = 3
+
+
+def ueberfaellige_spiele(matches, jetzt):
+    """Spiele, die laengst abgepfiffen sein muessten, im Seed aber noch
+    nicht beendet sind.
+
+    Anlass: Gladbach - Eintracht am 12.12.2026, Anstoss 18:30 Uhr. GitHub
+    liess fast alle geplanten Laeufe dieses Abends ausfallen, auch die
+    Grundlaeufe um 20:20 und 22:20 Uhr. Der einzige Livefenster-Lauf kam
+    verspaetet um 01:39 Uhr, als kein Spiel mehr lief - und wurde
+    verworfen. Das Ergebnis lag dadurch bis zum naechsten Morgen nicht im
+    Seed, die Torschuetzen blieben ohne Wikidata-Aufloesung.
+
+    Seitdem reicht jeder noch so verspaetete Lauf: Steht ein Spiel nach
+    seinem Livefenster noch offen im Seed, wird es nachgeholt.
+    """
+    treffer = []
+    for m in matches:
+        if m.get("isFinished"):
+            continue
+        roh = (m.get("date") or "")[:19]
+        if len(roh) < 19:
+            continue
+        try:
+            anstoss = datetime.fromisoformat(roh).replace(tzinfo=BERLIN)
+        except ValueError:
+            continue
+        if anstoss.hour == 0 and anstoss.minute == 0:
+            ab = anstoss.replace(hour=UNBEKANNT_BIS)
+        else:
+            ab = anstoss + timedelta(minutes=NACHLAUF_MIN)
+        if ab < jetzt <= anstoss + timedelta(days=UEBERFAELLIG_TAGE):
+            treffer.append(m)
+    return treffer
+
+
+def _beschreibe(spiele):
+    return ", ".join(f"{m.get('homeTeam')} – {m.get('awayTeam')} "
+                     f"({'Frauen' if m.get('gender') == 'women' else 'Männer'}, "
+                     f"Anstoß {m['date'][8:10]}.{m['date'][5:7]}. {m['date'][11:16]})"
+                     for m in spiele)
+
+
 def entscheide(matches, jetzt, event, cron):
     """-> (run, grund). Alles ausser den Livefenster-Crons laeuft immer."""
     if event != "schedule":
@@ -74,13 +121,13 @@ def entscheide(matches, jetzt, event, cron):
     if cron in BASIS_CRONS:
         return True, f"Grundlauf ({cron})."
     spiele = laufende_spiele(matches, jetzt)
-    if not spiele:
-        return False, (f"Kein laufendes Spiel um "
-                       f"{jetzt.strftime('%d.%m.%Y %H:%M')} Uhr.")
-    namen = ", ".join(f"{m.get('homeTeam')} – {m.get('awayTeam')} "
-                      f"({'Frauen' if m.get('gender') == 'women' else 'Männer'}, "
-                      f"Anstoß {m['date'][11:16]})" for m in spiele)
-    return True, f"Laufendes Spiel: {namen}"
+    if spiele:
+        return True, f"Laufendes Spiel: {_beschreibe(spiele)}"
+    offen = ueberfaellige_spiele(matches, jetzt)
+    if offen:
+        return True, f"Ergebnis fehlt noch: {_beschreibe(offen)}"
+    return False, (f"Kein laufendes Spiel und kein fehlendes Ergebnis um "
+                   f"{jetzt.strftime('%d.%m.%Y %H:%M')} Uhr.")
 
 
 def main():

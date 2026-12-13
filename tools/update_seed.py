@@ -12,7 +12,7 @@ Grundregeln (siehe PLAN):
   5. Kein Commit ohne inhaltliche Aenderung.
   6. gender aus dem Liga-Kuerzel, nie aus der API raten.
 """
-import argparse, json, gzip, hashlib, os, sys, time
+import argparse, collections, json, gzip, hashlib, os, sys, time
 from datetime import datetime, timezone, timedelta, date
 
 from seedkit import (merge, validate, content_hash, canon_dump, MATCH_FIELDS,
@@ -124,6 +124,72 @@ def wikidata_kandidaten(matches, ab_saison=WIKIDATA_AB_SAISON):
         if any(zerlege_abkuerzung(g.get("scorer") or "") for g in m.get("goals") or []):
             out.append(m)
     return sorted(out, key=lambda m: m.get("date") or "", reverse=True)
+
+
+# Platzhalter fuer Tore ohne Namen - kein Nachname, den man aufloesen koennte.
+PLATZHALTER = {"", "–", "unbekannt"}
+
+
+def verein_des_schuetzen(m, g):
+    """Verein, fuer den der Torschuetze spielt. Bei einem Eigentor ist das
+    die Mannschaft, gegen die das Tor zaehlt."""
+    heim = bool(g.get("forHome")) != bool(g.get("isOwnGoal"))
+    return m.get("homeTeam") if heim else m.get("awayTeam")
+
+
+def schreibe_nachnamen_aus(matches, ab_saison=WIKIDATA_AB_SAISON):
+    """Ergaenzt Torschuetzen, die nur mit Nachnamen gefuehrt werden.
+
+    OpenLigaDB fuehrt manche Spieler ohne Vornamen ("Neuhaus" beim 2:2 in
+    Gladbach am 12.12.2026). providers.loese_abkuerzung() greift nur bei
+    "F. Neuhaus", Wikidata sucht nur abgekuerzte Namen - ein blosser
+    Nachname blieb deshalb dauerhaft stehen.
+
+    Aufgeloest wird nur eindeutig: Im Bestand gibt es GENAU EINEN
+    ausgeschriebenen Namen mit diesem Nachnamen, der schon einmal fuer
+    denselben Verein getroffen hat (gleiches Geschlecht). Der Verein schuetzt
+    vor Namensvettern bei anderen Klubs. Sonst bleibt der Nachname stehen.
+
+    Aendert `matches` an Ort und Stelle, aber nur ueber neue Listeneintraege:
+    Die Spiel-Dicts koennen dieselben Objekte sein wie im geladenen Seed, und
+    der Vergleich vorher/nachher darf sie nicht mitveraendern.
+
+    Rueckgabe: Liste aus (Spiel-ID, Nachname, voller Name).
+    """
+    bestand = collections.defaultdict(set)
+    for m in matches:
+        for g in m.get("goals") or []:
+            s = (g.get("scorer") or "").strip()
+            if " " not in s or zerlege_abkuerzung(s):
+                continue
+            nachname = s.rsplit(" ", 1)[1]
+            bestand[(m.get("gender"), verein_des_schuetzen(m, g), nachname)].add(s)
+
+    korrekturen = []
+    for i, m in enumerate(matches):
+        try:
+            start = int((m.get("season") or "")[:4])
+        except ValueError:
+            continue
+        if start < ab_saison:
+            continue
+        neue_tore, geaendert = [], False
+        for g in m.get("goals") or []:
+            s = (g.get("scorer") or "").strip()
+            kandidaten = set()
+            if s not in PLATZHALTER and " " not in s and not zerlege_abkuerzung(s):
+                kandidaten = bestand.get(
+                    (m.get("gender"), verein_des_schuetzen(m, g), s), set())
+            if len(kandidaten) == 1:
+                voll = next(iter(kandidaten))
+                neue_tore.append({**g, "scorer": voll})
+                korrekturen.append((m["id"], s, voll))
+                geaendert = True
+            else:
+                neue_tore.append(g)
+        if geaendert:
+            matches[i] = {**m, "goals": neue_tore}
+    return korrekturen
 
 
 def melde(text):
@@ -393,6 +459,26 @@ def main():
     if len(neu) < len(seed) - 5:
         log(f"ABBRUCH: Spielzahl faellt von {len(seed)} auf {len(neu)}.")
         return 1
+
+    # --- Blosse Nachnamen aus dem Bestand ausschreiben ---
+    # Vor Wikidata, weil dort nur abgekuerzte Namen gesucht werden. Ein
+    # ausgeschriebener Name haelt ueber spaetere Laeufe: seedkit.upsert()
+    # behandelt den Nachnamen allein als schwaechere Schreibweise.
+    nn_korrekturen = schreibe_nachnamen_aus(neu)
+    if nn_korrekturen:
+        fehler, warnungen = validate(neu)
+        if fehler:
+            log(f"ABBRUCH: {len(fehler)} Validierungsfehler nach der Nachnamen-Aufloesung.")
+            for e in fehler[:10]:
+                log(f"  {e}")
+            return 1
+        stats["Namen aus dem Bestand"] += len(nn_korrekturen)
+        melde("### Torschuetzennamen aus dem Bestand ausgeschrieben")
+        melde("| Spiel | Nachname | Bestand |")
+        melde("| --- | --- | --- |")
+        for mid, alt, voll in nn_korrekturen:
+            log(f"  Bestand {mid}: {alt} → {voll}")
+            melde(f"| {mid} | {alt} | {voll} |")
 
     # --- Abgekuerzte Torschuetzennamen ueber Wikidata ausschreiben ---
     # Laeuft auf dem fertig gemergten Bestand: Was providers.loese_abkuerzung()
