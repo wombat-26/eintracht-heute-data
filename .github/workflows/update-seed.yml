@@ -203,11 +203,18 @@ jobs:
           gh release view data >/dev/null 2>&1 || \
             gh release create data --title "Spieldaten" --notes \
               "Automatisch gepflegte Spieldaten. Assets werden bei jedem Lauf ersetzt."
+          # Erst die Daten, das Manifest zuletzt und einzeln: Es kuendigt die
+          # neue Version an und darf erst sichtbar werden, wenn die Dateien
+          # dazu schon liegen. Frueher gingen alle drei in einem Aufruf hoch,
+          # manifest.json zuerst. Am 13.12.2026 holte ein iPad vermutlich genau in
+          # diesem Moment das neue Manifest, aber noch das alte Fenster -
+          # und merkte sich die neue Version als angewandt. Seit 2.1 prueft
+          # die App zusaetzlich die SHA-256 aus dem Manifest.
           gh release upload data \
-            data/manifest.json \
             data/window.json.gz \
             data/seed_matches.json.gz \
             --clobber
+          gh release upload data data/manifest.json --clobber
 
       - name: Zusammenfassung
         if: always()
