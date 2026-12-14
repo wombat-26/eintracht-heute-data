@@ -172104,6 +172104,26 @@
       "gender": "men"
     },
     {
+      "id": "20270311-vfbstutt-eintrach",
+      "date": "2027-03-11T00:00:00",
+      "kickoffText": "00:00",
+      "competition": "dfbPokal",
+      "season": "2026/27",
+      "matchday": null,
+      "homeTeam": "VfB Stuttgart",
+      "awayTeam": "Eintracht Frankfurt",
+      "homeScore": null,
+      "awayScore": null,
+      "halftimeHome": null,
+      "halftimeAway": null,
+      "isFinished": false,
+      "goalsLoaded": false,
+      "note": null,
+      "sourceUrl": null,
+      "goals": [],
+      "gender": "women"
+    },
+    {
       "id": "20270313-eintrach-scpaderb",
       "date": "2027-03-13T15:30:00",
       "kickoffText": "15:30",
