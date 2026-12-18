@@ -171732,15 +171732,40 @@
       "matchday": 13,
       "homeTeam": "Eintracht Frankfurt",
       "awayTeam": "SC Freiburg",
-      "homeScore": null,
-      "awayScore": null,
-      "halftimeHome": null,
-      "halftimeAway": null,
-      "isFinished": false,
-      "goalsLoaded": false,
+      "homeScore": 3,
+      "awayScore": 0,
+      "halftimeHome": 0,
+      "halftimeAway": 0,
+      "isFinished": true,
+      "goalsLoaded": true,
       "note": null,
       "sourceUrl": null,
-      "goals": [],
+      "goals": [
+        {
+          "minute": null,
+          "scorer": "–",
+          "forHome": true,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 0
+        },
+        {
+          "minute": null,
+          "scorer": "–",
+          "forHome": true,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 1
+        },
+        {
+          "minute": null,
+          "scorer": "–",
+          "forHome": true,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 2
+        }
+      ],
       "gender": "women"
     },
     {
@@ -172124,9 +172149,9 @@
       "gender": "men"
     },
     {
-      "id": "20270311-vfbstutt-eintrach",
-      "date": "2027-03-11T00:00:00",
-      "kickoffText": "00:00",
+      "id": "20270310-vfbstutt-eintrach",
+      "date": "2027-03-10T18:30:00",
+      "kickoffText": "18:30",
       "competition": "dfbPokal",
       "season": "2026/27",
       "matchday": null,
