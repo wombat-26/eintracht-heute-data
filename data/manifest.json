@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "20261218-2030",
-  "generated": "2026-12-18T20:30:21Z",
+  "version": "20261218-2253",
+  "generated": "2026-12-18T22:53:37Z",
   "matchCount": 3613,
   "contentHash": "17537821886609731423",
   "window": {
     "url": "window.json.gz",
     "from": "2026-08-20",
-    "bytes": 4109,
-    "sha256": "cb0b4b7510c7aeba0ee84df5021f77e038c8478c5d49fb6d46b9e36d1d1ba798"
+    "bytes": 4113,
+    "sha256": "6ef084928de4f305922f395e837db350cac98bed2cf97dba2068dca26dac1fca"
   },
   "full": {
     "url": "seed_matches.json.gz",
-    "bytes": 215115,
-    "sha256": "5a6ead19b61877906e4aa8e17137080aa17617880abf0a809ad168b819f241d9"
+    "bytes": 215118,
+    "sha256": "b688a78eeec3dff56d4c27c0af77fa1183298f684c13cc9545519d8a718c6084"
   },
   "minSupportedBundle": "2026-01-01"
 }
