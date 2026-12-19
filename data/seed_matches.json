@@ -171777,11 +171777,11 @@
       "matchday": 14,
       "homeTeam": "Bayer 04 Leverkusen",
       "awayTeam": "Eintracht Frankfurt",
-      "homeScore": 1,
-      "awayScore": 0,
-      "halftimeHome": 0,
+      "homeScore": 4,
+      "awayScore": 1,
+      "halftimeHome": 1,
       "halftimeAway": 0,
-      "isFinished": false,
+      "isFinished": true,
       "goalsLoaded": true,
       "note": null,
       "sourceUrl": null,
@@ -171793,6 +171793,38 @@
           "isPenalty": false,
           "isOwnGoal": false,
           "order": 0
+        },
+        {
+          "minute": 82,
+          "scorer": "Patrik Schick",
+          "forHome": true,
+          "isPenalty": true,
+          "isOwnGoal": false,
+          "order": 1
+        },
+        {
+          "minute": 88,
+          "scorer": "A. Moreira",
+          "forHome": true,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 2
+        },
+        {
+          "minute": 90,
+          "scorer": "Malik Pimpong",
+          "forHome": false,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 3
+        },
+        {
+          "minute": 93,
+          "scorer": "Nathan Tella",
+          "forHome": true,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 4
         }
       ],
       "gender": "men"
@@ -171918,9 +171950,9 @@
       "gender": "women"
     },
     {
-      "id": "20270130-fcaugsbu-eintrach",
-      "date": "2027-01-30T15:30:00",
-      "kickoffText": "15:30",
+      "id": "20270129-fcaugsbu-eintrach",
+      "date": "2027-01-29T20:30:00",
+      "kickoffText": "20:30",
       "competition": "bundesliga",
       "season": "2026/27",
       "matchday": 19,
@@ -172018,26 +172050,6 @@
       "gender": "women"
     },
     {
-      "id": "20270213-scfreibu-eintrach",
-      "date": "2027-02-13T15:30:00",
-      "kickoffText": "15:30",
-      "competition": "bundesliga",
-      "season": "2026/27",
-      "matchday": 21,
-      "homeTeam": "SC Freiburg",
-      "awayTeam": "Eintracht Frankfurt",
-      "homeScore": null,
-      "awayScore": null,
-      "halftimeHome": null,
-      "halftimeAway": null,
-      "isFinished": false,
-      "goalsLoaded": false,
-      "note": null,
-      "sourceUrl": null,
-      "goals": [],
-      "gender": "men"
-    },
-    {
       "id": "20270214-eintrach-fsvmainz",
       "date": "2027-02-14T15:30:00",
       "kickoffText": "15:30",
@@ -172058,9 +172070,29 @@
       "gender": "women"
     },
     {
+      "id": "20270214-scfreibu-eintrach",
+      "date": "2027-02-14T17:30:00",
+      "kickoffText": "17:30",
+      "competition": "bundesliga",
+      "season": "2026/27",
+      "matchday": 21,
+      "homeTeam": "SC Freiburg",
+      "awayTeam": "Eintracht Frankfurt",
+      "homeScore": null,
+      "awayScore": null,
+      "halftimeHome": null,
+      "halftimeAway": null,
+      "isFinished": false,
+      "goalsLoaded": false,
+      "note": null,
+      "sourceUrl": null,
+      "goals": [],
+      "gender": "men"
+    },
+    {
       "id": "20270220-eintrach-rbleipzi",
-      "date": "2027-02-20T15:30:00",
-      "kickoffText": "15:30",
+      "date": "2027-02-20T18:30:00",
+      "kickoffText": "18:30",
       "competition": "bundesliga",
       "season": "2026/27",
       "matchday": 22,
