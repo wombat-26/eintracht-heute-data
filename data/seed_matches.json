@@ -171742,24 +171742,24 @@
       "sourceUrl": null,
       "goals": [
         {
-          "minute": null,
-          "scorer": "–",
+          "minute": 6,
+          "scorer": "Erëleta Memeti",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
           "order": 0
         },
         {
-          "minute": null,
-          "scorer": "–",
+          "minute": 39,
+          "scorer": "Nina Lührßen",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
           "order": 1
         },
         {
-          "minute": null,
-          "scorer": "–",
+          "minute": 41,
+          "scorer": "Rebecka Blomqvist",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
