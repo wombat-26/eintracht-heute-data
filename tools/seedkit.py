@@ -162,8 +162,14 @@ def upsert(existing, incoming):
 
     ing = normalize_goals(incoming.get("goals") or [])
     if ing:
-        new_named = any(g["scorer"].strip() for g in ing)
-        old_named = any(g["scorer"].strip() for g in (m.get("goals") or []))
+        # Ein Platzhalter ist kein Name. normalize_goals() macht aus Toren
+        # ohne Torschuetzen "–", und frueher galt schon das als Name: Beim
+        # Frauenspiel gegen Freiburg am 18.12.2026 lieferte OpenLigaDB
+        # waehrend des Spiels drei Tore ohne Namen, nach Abpfiff mit Namen -
+        # die drei "–" blieben trotzdem stehen, weil der Bestand als benannt
+        # galt. Gegenstueck: istEchterName() in MatchStore.applyUpsert.
+        new_named = any(ist_echter_name(g["scorer"]) for g in ing)
+        old_named = any(ist_echter_name(g["scorer"]) for g in (m.get("goals") or []))
         old = m.get("goals") or []
         # Der kuratierte Bestand hat Vorrang: Die Namen im Seed stammen aus
         # eintracht-archiv.de und sind von Hand vereinheitlicht ("Vorname
@@ -275,6 +281,11 @@ def uebernimm_namen(alt, neu):
                 break
         aus.append({**g, "scorer": name})
     return normalize_goals(aus)
+
+def ist_echter_name(name):
+    """False fuer leere Namen und Platzhalter ("–", "unbekannt")."""
+    n = (name or "").strip()
+    return bool(n) and n not in ("–", "unbekannt")
 
 def normalize_goals(goals):
     out = []
