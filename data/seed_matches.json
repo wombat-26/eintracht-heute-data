@@ -171777,15 +171777,24 @@
       "matchday": 14,
       "homeTeam": "Bayer 04 Leverkusen",
       "awayTeam": "Eintracht Frankfurt",
-      "homeScore": null,
-      "awayScore": null,
-      "halftimeHome": null,
-      "halftimeAway": null,
+      "homeScore": 1,
+      "awayScore": 0,
+      "halftimeHome": 0,
+      "halftimeAway": 0,
       "isFinished": false,
-      "goalsLoaded": false,
+      "goalsLoaded": true,
       "note": null,
       "sourceUrl": null,
-      "goals": [],
+      "goals": [
+        {
+          "minute": 11,
+          "scorer": "A. Moreira",
+          "forHome": true,
+          "isPenalty": false,
+          "isOwnGoal": false,
+          "order": 0
+        }
+      ],
       "gender": "men"
     },
     {
