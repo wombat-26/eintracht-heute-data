@@ -109,6 +109,11 @@ def _normalisiere_name(roh):
 # ein abgekuerzter Name im Seed steht (pruefbar mit check_abbreviations.py).
 _SCORER_ALIAS = {
     # 20128: "Can Uzun",
+    # Leverkusen - Eintracht am 19.12.2026, zwei Tore als "A. Moreira".
+    # Wikidata kennt mehrere A. Moreira und fuehrt bei keinem Leverkusen,
+    # die automatische Aufloesung lehnt deshalb ab. Schreibweise wie
+    # bei Bayer 04 selbst.
+    28268: "Afonso Moreira",
 }
 
 
