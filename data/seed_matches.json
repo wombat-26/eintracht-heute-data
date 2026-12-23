@@ -529,7 +529,7 @@
         },
         {
           "minute": 87,
-          "scorer": "Harald Krämer",
+          "scorer": "Krämer",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": true,
@@ -627,7 +627,7 @@
       "goals": [
         {
           "minute": 35,
-          "scorer": "Helmut Geiger",
+          "scorer": "Rolf Geiger",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -875,7 +875,7 @@
         },
         {
           "minute": 85,
-          "scorer": "Dieter Bast",
+          "scorer": "Rudolf Bast",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -1254,7 +1254,7 @@
         },
         {
           "minute": 40,
-          "scorer": "Werner Schneider",
+          "scorer": "Schneider",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -1596,7 +1596,7 @@
         },
         {
           "minute": 84,
-          "scorer": "Helmut Geiger",
+          "scorer": "Rolf Geiger",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -2459,7 +2459,7 @@
         },
         {
           "minute": 52,
-          "scorer": "Hans-Dieter Diehl",
+          "scorer": "Diehl",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -2557,7 +2557,7 @@
         },
         {
           "minute": 43,
-          "scorer": "Sébastien Haller",
+          "scorer": "Helmut Haller",
           "forHome": true,
           "isPenalty": true,
           "isOwnGoal": false,
@@ -3214,7 +3214,7 @@
       "goals": [
         {
           "minute": 8,
-          "scorer": "Matthias Becker",
+          "scorer": "Becker",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -3222,7 +3222,7 @@
         },
         {
           "minute": 13,
-          "scorer": "Matthias Becker",
+          "scorer": "Becker",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -3238,7 +3238,7 @@
         },
         {
           "minute": 39,
-          "scorer": "Matthias Becker",
+          "scorer": "Becker",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -4535,7 +4535,7 @@
         },
         {
           "minute": 28,
-          "scorer": "Dieter Bast",
+          "scorer": "Rudolf Bast",
           "forHome": false,
           "isPenalty": true,
           "isOwnGoal": false,
@@ -5317,7 +5317,7 @@
       "goals": [
         {
           "minute": 76,
-          "scorer": "Dieter Bast",
+          "scorer": "Rudolf Bast",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -5730,7 +5730,7 @@
       "goals": [
         {
           "minute": 1,
-          "scorer": "Werner Schneider",
+          "scorer": "Schneider",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -8036,7 +8036,7 @@
         },
         {
           "minute": 81,
-          "scorer": "Alan McInally",
+          "scorer": "Jackie McInally",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -11853,7 +11853,7 @@
         },
         {
           "minute": 18,
-          "scorer": "Sören Larsen",
+          "scorer": "Larsen",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -11861,7 +11861,7 @@
         },
         {
           "minute": 33,
-          "scorer": "Morten Olsen",
+          "scorer": "Olsen",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -12129,7 +12129,7 @@
         },
         {
           "minute": 67,
-          "scorer": "Fred Schaub",
+          "scorer": "Schaub",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -12137,7 +12137,7 @@
         },
         {
           "minute": 78,
-          "scorer": "Fred Schaub",
+          "scorer": "Schaub",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -12606,7 +12606,7 @@
         },
         {
           "minute": 61,
-          "scorer": "Peter Nowak",
+          "scorer": "Dezső Novák",
           "forHome": true,
           "isPenalty": true,
           "isOwnGoal": false,
@@ -12798,7 +12798,7 @@
         },
         {
           "minute": 59,
-          "scorer": "Paul Miller",
+          "scorer": "Brian Miller",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -12896,7 +12896,7 @@
         },
         {
           "minute": 58,
-          "scorer": "Paul Miller",
+          "scorer": "Brian Miller",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -17989,7 +17989,7 @@
       "goals": [
         {
           "minute": 39,
-          "scorer": "Hans-Dieter Diehl",
+          "scorer": "Karl-Heinz Diehl",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -22153,7 +22153,7 @@
       "goals": [
         {
           "minute": 13,
-          "scorer": "Christian Brand",
+          "scorer": "Horst Brand",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -38356,7 +38356,7 @@
         },
         {
           "minute": 88,
-          "scorer": "Jean-Kevin Augustin",
+          "scorer": "Ionel Augustin",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -66482,7 +66482,7 @@
         },
         {
           "minute": 53,
-          "scorer": "Sophie Schmidt",
+          "scorer": "Christina Schmidt",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -71339,7 +71339,7 @@
         },
         {
           "minute": 89,
-          "scorer": "Thorsten Flick",
+          "scorer": "Flick",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -121892,7 +121892,7 @@
         },
         {
           "minute": 69,
-          "scorer": "Chasity Grant",
+          "scorer": "Ciara Grant",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -123052,7 +123052,7 @@
       "goals": [
         {
           "minute": 91,
-          "scorer": "Sophie Schmidt",
+          "scorer": "Bianca Schmidt",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -125385,7 +125385,7 @@
       "goals": [
         {
           "minute": 16,
-          "scorer": "Sophie Schmidt",
+          "scorer": "Bianca Schmidt",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -126654,7 +126654,7 @@
         },
         {
           "minute": 33,
-          "scorer": "Sophie Schmidt",
+          "scorer": "Bianca Schmidt",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -127340,7 +127340,7 @@
         },
         {
           "minute": 68,
-          "scorer": "Gustavo Antonio Varela",
+          "scorer": "Silvestre Varela",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -131541,7 +131541,7 @@
         },
         {
           "minute": 45,
-          "scorer": "Sophie Schmidt",
+          "scorer": "Bianca Schmidt",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -135152,7 +135152,7 @@
         },
         {
           "minute": 58,
-          "scorer": "Stefanie Bachmann",
+          "scorer": "Ramona Bachmann",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -144654,7 +144654,7 @@
         },
         {
           "minute": 40,
-          "scorer": "Harald Kohr",
+          "scorer": "Dominik Kohr",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -146672,7 +146672,7 @@
         },
         {
           "minute": 81,
-          "scorer": "Manfred Drexler",
+          "scorer": "Dominick Drexler",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -150006,7 +150006,7 @@
         },
         {
           "minute": 75,
-          "scorer": "Nico Schlotterbeck",
+          "scorer": "Keven Schlotterbeck",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": true,
@@ -150067,7 +150067,7 @@
         },
         {
           "minute": 51,
-          "scorer": "Torbjörn Nilsson",
+          "scorer": "Joakim Nilsson",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": true,
@@ -151283,7 +151283,7 @@
         },
         {
           "minute": 60,
-          "scorer": "Thorsten Flick",
+          "scorer": "Florian Flick",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -152995,7 +152995,7 @@
         },
         {
           "minute": 24,
-          "scorer": "Helmut Geiger",
+          "scorer": "Dennis Geiger",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -153919,7 +153919,7 @@
         },
         {
           "minute": 120,
-          "scorer": "Dario Rodriguez",
+          "scorer": "Guido Rodríguez",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": true,
@@ -157169,7 +157169,7 @@
         },
         {
           "minute": 43,
-          "scorer": "Waldemar Gerhardt",
+          "scorer": "Yannick Gerhardt",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -157743,7 +157743,7 @@
         },
         {
           "minute": 12,
-          "scorer": "Tamar Dongus",
+          "scorer": "Fabienne Dongus",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -160865,7 +160865,7 @@
         },
         {
           "minute": 31,
-          "scorer": "Thomas Rasmussen",
+          "scorer": "Mathias Rasmussen",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -160873,7 +160873,7 @@
         },
         {
           "minute": 68,
-          "scorer": "Torbjörn Nilsson",
+          "scorer": "Gustaf Nilsson",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -161910,7 +161910,7 @@
       "goals": [
         {
           "minute": 9,
-          "scorer": "Alexander Hack",
+          "scorer": "Robin Hack",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -166649,7 +166649,7 @@
         },
         {
           "minute": 83,
-          "scorer": "Marco Engelhardt",
+          "scorer": "Yannik Engelhardt",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
