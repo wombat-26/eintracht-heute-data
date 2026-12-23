@@ -3214,7 +3214,7 @@
       "goals": [
         {
           "minute": 8,
-          "scorer": "Becker",
+          "scorer": "Klaus Becker",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -3222,7 +3222,7 @@
         },
         {
           "minute": 13,
-          "scorer": "Becker",
+          "scorer": "Klaus Becker",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -3238,7 +3238,7 @@
         },
         {
           "minute": 39,
-          "scorer": "Becker",
+          "scorer": "Klaus Becker",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -3593,7 +3593,7 @@
         },
         {
           "minute": 88,
-          "scorer": "Röckenwagner",
+          "scorer": "Josef Röckenwagner",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -3712,7 +3712,7 @@
         },
         {
           "minute": 11,
-          "scorer": "Stierstorfer",
+          "scorer": "Rudi Stierstorfer",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": true,
@@ -3805,7 +3805,7 @@
         },
         {
           "minute": 67,
-          "scorer": "Winterstein",
+          "scorer": "Werner Winterstein",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -5047,7 +5047,7 @@
       "goals": [
         {
           "minute": 48,
-          "scorer": "Ruoff",
+          "scorer": "Manfred Ruoff",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -5108,7 +5108,7 @@
         },
         {
           "minute": 90,
-          "scorer": "Schießl",
+          "scorer": "Rudolf Schießl",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -22177,7 +22177,7 @@
         },
         {
           "minute": 79,
-          "scorer": "Brinsa",
+          "scorer": "Reiner Brinsa",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -33921,7 +33921,7 @@
       "goals": [
         {
           "minute": 6,
-          "scorer": "Schulte",
+          "scorer": "Wolfgang Schulte",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -58893,7 +58893,7 @@
       "goals": [
         {
           "minute": 39,
-          "scorer": "Dörner",
+          "scorer": "Anja Dörner",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -60362,7 +60362,7 @@
       "goals": [
         {
           "minute": 19,
-          "scorer": "Dörner",
+          "scorer": "Anja Dörner",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -60974,7 +60974,7 @@
       "goals": [
         {
           "minute": 23,
-          "scorer": "Dörner",
+          "scorer": "Anja Dörner",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -65348,7 +65348,7 @@
         },
         {
           "minute": 74,
-          "scorer": "Mikolajczyk",
+          "scorer": "Irena Mikolajczyk",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -66690,7 +66690,7 @@
       "goals": [
         {
           "minute": 37,
-          "scorer": "Tschuchleba",
+          "scorer": "Oleg Tschuchleba",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -66920,7 +66920,7 @@
       "goals": [
         {
           "minute": 5,
-          "scorer": "Gabriele Häußler",
+          "scorer": "Lisa Häusler",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -68049,7 +68049,7 @@
         },
         {
           "minute": 23,
-          "scorer": "Häußler",
+          "scorer": "Lisa Häusler",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -69234,7 +69234,7 @@
         },
         {
           "minute": 67,
-          "scorer": "Vladoiu",
+          "scorer": "Alexandru Andrași",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -155739,7 +155739,7 @@
         },
         {
           "minute": 87,
-          "scorer": "Alidou",
+          "scorer": "Faride Alidou",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -167660,7 +167660,7 @@
       "goals": [
         {
           "minute": 67,
-          "scorer": "Zehnter",
+          "scorer": "Aaron Zehnter",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -168421,7 +168421,7 @@
         },
         {
           "minute": 65,
-          "scorer": "Amenda",
+          "scorer": "Aurèle Amenda",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": true,
@@ -171653,7 +171653,7 @@
         },
         {
           "minute": 45,
-          "scorer": "M. Ullbrich",
+          "scorer": "Michelle Ulbrich",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": true,
