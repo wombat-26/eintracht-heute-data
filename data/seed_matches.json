@@ -529,7 +529,7 @@
         },
         {
           "minute": 87,
-          "scorer": "Krämer",
+          "scorer": "Heinz Krämer",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": true,
@@ -1254,7 +1254,7 @@
         },
         {
           "minute": 40,
-          "scorer": "Schneider",
+          "scorer": "Werner Schneider (Fürth)",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -2459,7 +2459,7 @@
         },
         {
           "minute": 52,
-          "scorer": "Diehl",
+          "scorer": "Hermann Diehl",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -5730,7 +5730,7 @@
       "goals": [
         {
           "minute": 1,
-          "scorer": "Schneider",
+          "scorer": "Werner Schneider (Fürth)",
           "forHome": false,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -11853,7 +11853,7 @@
         },
         {
           "minute": 18,
-          "scorer": "Larsen",
+          "scorer": "Allan Hebo Larsen",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -11861,7 +11861,7 @@
         },
         {
           "minute": 33,
-          "scorer": "Olsen",
+          "scorer": "John Steen Olsen",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -12129,7 +12129,7 @@
         },
         {
           "minute": 67,
-          "scorer": "Schaub",
+          "scorer": "Horst Schaub",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -12137,7 +12137,7 @@
         },
         {
           "minute": 78,
-          "scorer": "Schaub",
+          "scorer": "Horst Schaub",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
@@ -71339,7 +71339,7 @@
         },
         {
           "minute": 89,
-          "scorer": "Flick",
+          "scorer": "Wolfgang Flick",
           "forHome": true,
           "isPenalty": false,
           "isOwnGoal": false,
